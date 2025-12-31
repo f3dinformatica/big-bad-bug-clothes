@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotizador | Big Bad Bug Clothes</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="assets/logos/logo-isotipo.png">
+
+</head>
+<body>
+<header class="header">
+  <img src="assets/logos/logo-completo.png" alt="Big Bad Bug Clothes">
+</header>
+  <main class="cotizador">
+    <h1>Cotizá tu prenda</h1>
+    <h3>Datos del cliente</h3>
+
+<label>Nombre</label>
+<input type="text" id="clienteNombre">
+
+<label>WhatsApp</label>
+<input type="text" id="clienteWhatsapp">
+
+<label>Email</label>
+<input type="email" id="clienteEmail">
+
+    <p>Seleccioná las opciones y obtené un precio estimado.</p>
+
+    <label for="prenda">Tipo de prenda</label>
+    <select id="prenda">
+      <option value="">Seleccionar</option>
+      <option value="remera">Remera</option>
+      <option value="buzo">Buzo</option>
+      <option value="musculosa">Musculosa</option>
+      <option value="gorras">Gorras</option>
+
+    </select> <br> 
+
+    <label for="estampado">Tipo de estampado</label>
+    <select id="estampado">
+      
+        <option value="">Seleccionar</option>
+      <option value="dtf">DTF</option>
+      <option value="sublimado">Sublimado</option>
+    </select> <br>
+    
+    <label for="diseno">Ubicación del diseño</label>
+<select id="diseno">
+  <option value="">Seleccionar</option>
+  <option value="frente">Frente</option>
+  <option value="espalda">Espalda</option>
+  <option value="doble">Frente y espalda</option>
+  
+</select> <br>
+<label for="tamano">Tamaño del diseño</label>
+<select id="tamano">
+  <option value="">Seleccionar</option>
+  <option value="chico">Chico</option>
+  <option value="mediano">Mediano</option>
+  <option value="grande">Grande</option>
+</select> <br>  
+<label for="talle">Talle</label>
+<select id="talle">
+  <option value="">Seleccionar</option>
+  <option value="S">S</option>
+  <option value="M">M</option>
+  <option value="L">L</option>
+  <option value="XL">XL</option>
+</select> <br>    
+<label for="color">Color</label>
+<select id="color">
+  <option value="">Seleccionar</option>
+  <option value="blanco">Blanco</option>
+  <option value="negro">Negro</option>
+  <option value="color">Color</option>
+</select> <br> 
+
+    <label for="cantidad">Cantidad</label> 
+    <input type="number" id="cantidad" min="1" value="1"> <br>
+
+    <button onclick="calcular()">Calcular precio</button> <br>
+
+    <button onclick="descargarPDF()">Descargar PDF</button>
+
+    <div id="resultado" class="resultado"></div>
+
+  </main>
+
+  <script src="js/cotizador.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<button onclick="enviarWhatsApp()">Enviar por WhatsApp</button>
+
+
+<button onclick="mostrarPanel()">Panel interno</button>
+
+<div id="panelInterno" style="display:none;">
+  <h3>Costos internos</h3>
+
+  <label>Bajada de plancha</label>
+  <input type="number" id="bajadaPlanchaInput" value="2500">
+
+  <label>Otros gastos</label>
+  <input type="number" id="otrosGastosInput" value="1500">
+</div>
+
+<button onclick="verHistorial()">Ver historial</button>
+<div id="historial"></div>
+
+</body>
+</html>
